@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none">
+  <defs>
+    <linearGradient id="vs-grad-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0EFEB" />
+      <stop offset="100%" stop-color="#8A8880" />
+    </linearGradient>
+    <linearGradient id="vs-grad-right" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8C7C0" />
+      <stop offset="100%" stop-color="#5A5955" />
+    </linearGradient>
+    <linearGradient id="vs-grad-inner-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0CFC8" />
+      <stop offset="100%" stop-color="#5C5B58" />
+    </linearGradient>
+    <linearGradient id="vs-grad-inner-right" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8B7B0" />
+      <stop offset="100%" stop-color="#404040" />
+    </linearGradient>
+  </defs>
+
+  <!-- ICON GROUP — centered at x=100, icon width ~100 -->
+
+  <!-- Outer V frame — left stroke arm -->
+  <path d="M 60 18 L 48 18 L 100 88 L 152 18 L 140 18 L 100 78 Z"
+        fill="none"
+        stroke="url(#vs-grad-left)"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        opacity="0.9"/>
+
+  <!-- Outer V frame — the actual outer shape with fill to create diamond body -->
+  <!-- Left outer arm -->
+  <path d="M 56 14 L 44 14 L 44 22 L 56 22 L 100 84 L 144 22 L 156 22 L 156 14 L 144 14 L 100 74 Z"
+        fill="none"
+        stroke="url(#vs-grad-left)"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+        opacity="0.5"/>
+
+  <!-- Inner V — slightly smaller, inset -->
+  <path d="M 70 18 L 62 18 L 100 78 L 138 18 L 130 18 L 100 68 Z"
+        fill="none"
+        stroke="url(#vs-grad-right)"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        opacity="0.85"/>
+
+  <!-- Side decorative arms of outer diamond frame -->
+  <!-- Left side downward flap -->
+  <path d="M 44 18 L 34 38 L 44 60 L 56 22"
+        fill="none"
+        stroke="url(#vs-grad-left)"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        opacity="0.6"/>
+
+  <!-- Right side downward flap -->
+  <path d="M 156 18 L 166 38 L 156 60 L 144 22"
+        fill="none"
+        stroke="url(#vs-grad-right)"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        opacity="0.6"/>
+
+  <!-- TEXT GROUP -->
+  <text x="100" y="160"
+        text-anchor="middle"
+        fill="#F4F3F0"
+        font-family="'Playfair Display', 'Georgia', serif"
+        font-size="30"
+        font-weight="700"
+        letter-spacing="0.08em">VANTA</text>
+
+  <text x="100" y="194"
+        text-anchor="middle"
+        fill="#A6A59E"
+        font-family="'Inter', system-ui, sans-serif"
+        font-size="13"
+        font-weight="300"
+        letter-spacing="0.42em">STUDIO</text>
+</svg>

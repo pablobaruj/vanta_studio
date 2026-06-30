@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vanta Studio — WhatsApp AI assistants for dental clinics, physiotherapy, and doctor offices. Book appointments 24/7 and automate patient care.">
+  <title>Vanta Studio — Appointment Automation & AI for Clinics and Consultories</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 130' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23F0EFEB'/%3E%3Cstop offset='100%25' stop-color='%238A8880'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23C8C7C0'/%3E%3Cstop offset='100%25' stop-color='%235A5955'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='130' rx='14' fill='%23050506'/%3E%3Cpath d='M 60 10 L 48 10 L 100 90 L 152 10 L 140 10 L 100 80 Z' fill='none' stroke='url(%23g1)' stroke-width='2.5' stroke-linejoin='round' opacity='0.9'/%3E%3Cpath d='M 70 10 L 62 10 L 100 76 L 138 10 L 130 10 L 100 66 Z' fill='none' stroke='url(%23g2)' stroke-width='2.2' stroke-linejoin='round' opacity='0.85'/%3E%3Cpath d='M 44 10 L 34 32 L 44 56 L 56 14' fill='none' stroke='url(%23g1)' stroke-width='2' stroke-linejoin='round' opacity='0.6'/%3E%3Cpath d='M 156 10 L 166 32 L 156 56 L 144 14' fill='none' stroke='url(%23g2)' stroke-width='2' stroke-linejoin='round' opacity='0.6'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       PRELOADER
+       ═══════════════════════════════════════ -->
+  <div id="preloader">
+    <div class="preloader-logo">
+      <svg viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:90px;height:auto;">
+        <defs>
+          <linearGradient id="pl-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F0EFEB" />
+            <stop offset="100%" stop-color="#8A8880" />
+          </linearGradient>
+          <linearGradient id="pl-grad-r" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#C8C7C0" />
+            <stop offset="100%" stop-color="#5A5955" />
+          </linearGradient>
+        </defs>
+        <path d="M 60 10 L 48 10 L 100 90 L 152 10 L 140 10 L 100 80 Z" fill="none" stroke="url(#pl-grad-l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+        <path d="M 56 6 L 44 6 L 44 14 L 56 14 L 100 86 L 144 14 L 156 14 L 156 6 L 144 6 L 100 76 Z" fill="none" stroke="url(#pl-grad-l)" stroke-width="1.5" stroke-linejoin="round" opacity="0.4"/>
+        <path d="M 70 10 L 62 10 L 100 76 L 138 10 L 130 10 L 100 66 Z" fill="none" stroke="url(#pl-grad-r)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
+        <path d="M 44 10 L 34 32 L 44 56 L 56 14" fill="none" stroke="url(#pl-grad-l)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+        <path d="M 156 10 L 166 32 L 156 56 L 144 14" fill="none" stroke="url(#pl-grad-r)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="preloader-counter">0%</div>
+    <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       NOISE OVERLAY (texture grain)
+       ═══════════════════════════════════════ -->
+  <div id="noise-overlay"></div>
+
+  <!-- ═══════════════════════════════════════
+       SCROLL PROGRESS BAR
+       ═══════════════════════════════════════ -->
+  <div id="scroll-progress"></div>
+
+  <!-- ═══════════════════════════════════════
+       VERTICAL NAV DOTS
+       ═══════════════════════════════════════ -->
+  <nav id="nav-dots" aria-label="Section navigation">
+    <button class="nav-dot active" data-target="hero"       data-label="Home"      aria-label="Go to Home"></button>
+    <button class="nav-dot"        data-target="enfoque"    data-label="Approach"  aria-label="Go to Approach"></button>
+    <button class="nav-dot"        data-target="demo"       data-label="Simulator" aria-label="Go to Simulator"></button>
+    <button class="nav-dot"        data-target="faq"        data-label="Cases"     aria-label="Go to Cases"></button>
+    <button class="nav-dot"        data-target="cta"        data-label="Contact"   aria-label="Go to Contact"></button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container" style="display: flex; align-items: center;">
+      <a href="#" class="nav-logo">
+        <svg class="logo-icon" viewBox="0 0 200 130" fill="none">
+          <defs>
+            <linearGradient id="nav-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F0EFEB" />
+              <stop offset="100%" stop-color="#8A8880" />
+            </linearGradient>
+            <linearGradient id="nav-grad-r" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#C8C7C0" />
+              <stop offset="100%" stop-color="#5A5955" />
+            </linearGradient>
+          </defs>
+          <path d="M 60 10 L 48 10 L 100 90 L 152 10 L 140 10 L 100 80 Z" fill="none" stroke="url(#nav-grad-l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+          <path d="M 56 6 L 44 6 L 44 14 L 56 14 L 100 86 L 144 14 L 156 14 L 156 6 L 144 6 L 100 76 Z" fill="none" stroke="url(#nav-grad-l)" stroke-width="1.5" stroke-linejoin="round" opacity="0.4"/>
+          <path d="M 70 10 L 62 10 L 100 76 L 138 10 L 130 10 L 100 66 Z" fill="none" stroke="url(#nav-grad-r)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
+          <path d="M 44 10 L 34 32 L 44 56 L 56 14" fill="none" stroke="url(#nav-grad-l)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+          <path d="M 156 10 L 166 32 L 156 56 L 144 14" fill="none" stroke="url(#nav-grad-r)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+        <span>Vanta Studio</span>
+      </a>
+
+      <div class="lang-switcher">
+        <a href="index.html">ES</a>
+        <a href="en.html" class="active">EN</a>
+      </div>
+
+      <div class="nav-links" id="navLinks" style="margin-left: auto; margin-right: 48px;">
+        <a href="#enfoque">Approach</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#faq">Cases</a>
+      </div>
+
+      <div class="nav-cta">
+        <a href="https://wa.me/51992652530?text=Hello%20Vanta%20Studio%2C%20I%20want%20to%20automate%20my%20operation" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.78rem;">
+          Inquire on WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="nav-mobile-toggle" id="navToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO SECTION — Canvas + Parallax + Text Reveal
+       ═══════════════════════════════════════ -->
+  <section class="hero" id="hero">
+
+    <!-- Background video -->
+    <div class="hero-video-wrap">
+      <video
+        class="hero-video"
+        src="assets/dynamic-loop-video-showing-multiple-different-land.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true">
+      </video>
+      <div class="hero-video-overlay"></div>
+    </div>
+
+    <!-- Canvas gradient mesh background -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- Parallax Layer 0: Deep orbs (slowest) -->
+    <div class="hero-layer" data-parallax="0.4">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </div>
+
+    <!-- Parallax Layer 1: Grid (medium) -->
+    <div class="hero-layer" data-parallax="0.2">
+      <div class="hero-grid"></div>
+    </div>
+
+    <!-- Layer 2: Floating Particles -->
+    <div class="hero-layer">
+      <div class="hero-particles" id="particleCanvas"></div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <div class="hero-badge" style="opacity:0; transform:translateY(-20px); transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);">
+        Specialists in Medical Clinics and Consultories
+      </div>
+
+      <h1 class="hero-title split-text" id="heroTitle">
+        More scheduled patients.<br><span class="highlight-text">Zero missed calls.</span>
+      </h1>
+
+      <p class="hero-subtitle" style="opacity:0; transform:translateY(30px); filter:blur(6px); transition: all 1s var(--ease-expo);">
+        Automate your clinic's reception, appointment scheduling, and confirmations. We build WhatsApp AI assistants that answer 24/7 empathetically and coordinate bookings in real-time, freeing your healthcare staff.
+      </p>
+
+      <div class="hero-actions" style="opacity:0; transform:translateY(30px); filter:blur(6px); transition: all 1s var(--ease-expo);">
+        <a href="https://wa.me/51992652530?text=Hello%20Vanta%20Studio%2C%20I%20want%20to%20automate%20my%20operation" target="_blank" rel="noopener" class="btn btn-primary btn-large btn-magnetic">
+          Talk to a specialist on WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-stats" style="opacity:0; transform:translateY(30px); filter:blur(6px); transition: all 1s var(--ease-expo);">
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-counter="80" data-suffix="%">0</div>
+          <div class="hero-stat-label">AI Booked Appointments</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-counter="40" data-suffix="%">0</div>
+          <div class="hero-stat-label">No-Show Reduction</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-counter="24" data-suffix="/7">0</div>
+          <div class="hero-stat-label">Patient Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue" style="opacity:0; transform:translateY(10px); transition: all 1s var(--ease-expo);">
+      <span>Scroll</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       MARQUEE STRIP (velocity-sensitive)
+       ═══════════════════════════════════════ -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item">Dental Clinics <span></span></div>
+      <div class="marquee-item">Physiotherapy <span></span></div>
+      <div class="marquee-item">24/7 Booking <span></span></div>
+      <div class="marquee-item">Medical Consultories <span></span></div>
+      <div class="marquee-item">Occupational Clinics <span></span></div>
+      <div class="marquee-item">WhatsApp AI <span></span></div>
+      <div class="marquee-item">Reduce No-Shows <span></span></div>
+      <div class="marquee-item">Calendar Sync <span></span></div>
+      <div class="marquee-item">Dental Clinics <span></span></div>
+      <div class="marquee-item">Physiotherapy <span></span></div>
+      <div class="marquee-item">24/7 Booking <span></span></div>
+      <div class="marquee-item">Medical Consultories <span></span></div>
+      <div class="marquee-item">Occupational Clinics <span></span></div>
+      <div class="marquee-item">WhatsApp AI <span></span></div>
+      <div class="marquee-item">Reduce No-Shows <span></span></div>
+      <div class="marquee-item">Calendar Sync <span></span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ENFOQUE — Before vs After
+       ═══════════════════════════════════════ -->
+  <section class="section problem" id="enfoque">
+    <div class="container asymmetric-grid">
+
+      <div class="asymmetric-title">
+        <div class="editorial-num">I / Approach</div>
+        <h2 class="section-title split-text">Reclaim control of your calendar<br><span class="italic">and reduce no-shows</span></h2>
+        <p class="section-subtitle editorial-p reveal-up stagger-2">
+          Manual appointment management and confirmations drain your health team's time. AI automation ensures no patient goes untreated and your agenda is always optimized.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card reveal-up stagger-1">
+          <div class="problem-icon">✕</div>
+          <h3>The Clinical Bottleneck</h3>
+          <ul style="display: flex; flex-direction: column; gap: 16px; font-size: 0.95rem; color: var(--text-secondary); list-style: none;">
+            <li style="display: flex; align-items: flex-start; gap: 10px;">
+              <span style="color: #FF5A5A; font-weight: bold; margin-top: 1px;">•</span>
+              Missed patient calls and messages after-hours or during peak times.
+            </li>
+            <li style="display: flex; align-items: flex-start; gap: 10px;">
+              <span style="color: #FF5A5A; font-weight: bold; margin-top: 1px;">•</span>
+              Patients failing to attend because they forget or don't confirm on time.
+            </li>
+            <li style="display: flex; align-items: flex-start; gap: 10px;">
+              <span style="color: #FF5A5A; font-weight: bold; margin-top: 1px;">•</span>
+              Receptionists overwhelmed with repetitive tasks instead of offering quality care.
+            </li>
+          </ul>
+        </div>
+
+        <div class="problem-card card-after reveal-up stagger-3">
+          <div class="problem-icon">✓</div>
+          <h3>Filled, Automated Calendar</h3>
+          <ul style="display: flex; flex-direction: column; gap: 16px; font-size: 0.95rem; color: var(--text-secondary); list-style: none;">
+            <li style="display: flex; align-items: flex-start; gap: 10px;">
+              <span style="color: var(--emerald); font-weight: bold; margin-top: 1px;">✓</span>
+              Immediate responses via WhatsApp 24/7 guiding patients to book their slot.
+            </li>
+            <li style="display: flex; align-items: flex-start; gap: 10px;">
+              <span style="color: var(--emerald); font-weight: bold; margin-top: 1px;">✓</span>
+              Automatic reminders and confirmations reducing no-shows by 40%.
+            </li>
+            <li style="display: flex; align-items: flex-start; gap: 10px;">
+              <span style="color: var(--emerald); font-weight: bold; margin-top: 1px;">✓</span>
+              Your front desk team focused on delivering a warm and caring experience.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════════
+       DEMO INTERACTIVO — 3D Perspective Entrance
+       ═══════════════════════════════════════ -->
+  <section class="section soluciones-interactivas" id="demo">
+    <div class="container">
+
+      <!-- WhatsApp Simulation -->
+      <div class="interactive-grid">
+        <div>
+          <div class="editorial-num">III / Live Simulator</div>
+          <h2 class="section-title split-text">Try the clinical assistant<br><span class="italic">in real time</span></h2>
+          <p class="section-subtitle editorial-p reveal-up stagger-2" style="margin-bottom: 36px;">
+            Healthcare requires empathy and precision. Watch how the AI guides a patient naturally to book a dentist appointment in seconds.
+          </p>
+          <button class="btn btn-primary" id="btnRestartChat">
+            Restart Simulation
+          </button>
+        </div>
+
+        <div class="reveal-scale stagger-2">
+          <div class="whatsapp-widget">
+            <div class="wa-header">
+              <div class="wa-avatar">VS</div>
+              <div class="wa-status-text">
+                <h4>Smart Clinical Assistant</h4>
+                <p>Online and booking</p>
+              </div>
+            </div>
+            <div class="wa-chat-body" id="waChatBody">
+              <div class="typing-indicator" id="waTyping">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ═══════════════════════════════════════
+       CASOS DE ÉXITO & FAQ
+       ═══════════════════════════════════════ -->
+  <section class="section faq" id="faq">
+    <div class="container faq-grid-custom">
+
+      <!-- Testimonials -->
+      <div>
+        <div class="editorial-num">V / Success Stories</div>
+
+        <div style="display: flex; flex-direction: column; gap: 48px;">
+          <div class="testimonial-card reveal-up stagger-1">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote class="testimonial-text">
+              "We automated scheduling and confirmations for our physiotherapy clinic. We recovered over 30 reception hours a week, and no-shows dropped to nearly zero."
+            </blockquote>
+            <div class="testimonial-author">
+              <img src="assets/avatar_carlos.png" class="testimonial-avatar" alt="Carlos Medina">
+              <div>
+                <div class="testimonial-author-name">Carlos Medina</div>
+                <div class="testimonial-author-role">Director — FisioVital Physiotherapy</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal-up stagger-3" style="padding-top: 48px; border-top: 1px solid var(--border-color);">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote class="testimonial-text" style="font-size: clamp(1.2rem, 2vw, 1.6rem);">
+              "The WhatsApp assistant handles 90% of dental checkup bookings in a very warm manner. Patients don't feel like they're talking to a cold machine."
+            </blockquote>
+            <div class="testimonial-author">
+              <img src="assets/avatar_renata.png" class="testimonial-avatar" alt="Dr. Renata Muñoz">
+              <div>
+                <div class="testimonial-author-name">Dr. Renata Muñoz</div>
+                <div class="testimonial-author-role">Dentist — Sonría Dental Clinic</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="reveal-up stagger-2">
+        <div class="editorial-num">VI / FAQ</div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true">
+              How does it integrate with my medical software?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-content">
+                  We integrate via APIs with Google Calendar, Doctoralia, and major clinic management ERPs. You don't have to change your current programs.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              What happens if a patient has an emergency?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-content">
+                  The AI is trained to detect emergency keywords. In those cases, it immediately alerts clinic staff and transfers the chat to human care.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Is medical data privacy protected?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-content">
+                  Absolutely. All patient information and medical data are encrypted end-to-end, complying with privacy and confidentiality standards.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              How long does implementation take?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-content">
+                  On average, the clinical WhatsApp assistant is ready, integrated, and scheduling within 7 to 14 business days.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       FINAL CTA — Breathing Gradient + Magnetic Button
+       ═══════════════════════════════════════ -->
+  <section class="section cta-final" id="cta">
+    <div class="cta-final-orb"></div>
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="section-title split-text">Ready to fill your clinic's calendar?<br><span class="italic">Let's talk</span></h2>
+        <p class="section-subtitle editorial-p reveal-up stagger-2" style="margin: 0 auto 56px; text-align: center;">
+          Message us on WhatsApp to evaluate your consultory's booking flow and see how we can automate it in just a few days.
+        </p>
+
+        <div class="cta-actions reveal-up stagger-3">
+          <a href="https://wa.me/51992652530?text=Hello%20Vanta%20Studio%2C%20I%20want%20to%20automate%20my%20operation" target="_blank" rel="noopener" class="btn btn-primary btn-large btn-magnetic">
+            Start WhatsApp diagnosis
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:projects@vantastudio.us" class="btn btn-secondary btn-large">
+            projects@vantastudio.us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <svg class="logo-icon" viewBox="0 0 200 130" fill="none">
+            <defs>
+              <linearGradient id="foot-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F0EFEB" />
+                <stop offset="100%" stop-color="#8A8880" />
+              </linearGradient>
+              <linearGradient id="foot-grad-r" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C8C7C0" />
+                <stop offset="100%" stop-color="#5A5955" />
+              </linearGradient>
+            </defs>
+            <path d="M 60 10 L 48 10 L 100 90 L 152 10 L 140 10 L 100 80 Z" fill="none" stroke="url(#foot-grad-l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+            <path d="M 56 6 L 44 6 L 44 14 L 56 14 L 100 86 L 144 14 L 156 14 L 156 6 L 144 6 L 100 76 Z" fill="none" stroke="url(#foot-grad-l)" stroke-width="1.5" stroke-linejoin="round" opacity="0.4"/>
+            <path d="M 70 10 L 62 10 L 100 76 L 138 10 L 130 10 L 100 66 Z" fill="none" stroke="url(#foot-grad-r)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
+            <path d="M 44 10 L 34 32 L 44 56 L 56 14" fill="none" stroke="url(#foot-grad-l)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+            <path d="M 156 10 L 166 32 L 156 56 L 144 14" fill="none" stroke="url(#foot-grad-r)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+          <span>Vanta Studio</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">© 2026 Vanta Studio. projects@vantastudio.us</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       WHATSAPP FLOATING BUTTON
+       ═══════════════════════════════════════ -->
+  <a href="https://wa.me/51992652530?text=Hello%20Vanta%20Studio%2C%20I%20want%20to%20automate%20my%20operation" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contact on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-float-label">Message us now</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
